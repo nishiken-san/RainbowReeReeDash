@@ -619,30 +619,12 @@ function drawVillage(off){
     house(x, 372, '#f2e8d5', '#c2564b');
     house(x+180, 380, '#e8f0f2', '#4b7bc2');
   }
-  // ひまわり畑（小さめ・高密度の2列。手前の持ち花と差をつけた落ち着いた色味）
-  const p2 = 34;
-  for(let i=-1;i<30;i++){
-    const x = i*p2 - (off*1.3 % p2) + (i%2)*7;
-    bgSunflower(x, 408, 8);
+  // ひまわり列（初期仕様）
+  const p2 = 64;
+  for(let i=-1;i<17;i++){
+    const x = i*p2 - (off*1.35 % p2);
+    miniSunflower(x, 418, 13);
   }
-  for(let i=-1;i<30;i++){
-    const x = i*p2 - (off*1.45 % p2) + 17;
-    bgSunflower(x, 421, 6.5);
-  }
-}
-// 背景用の簡略ひまわり（くすんだ色・6枚花びら・細い茎）
-function bgSunflower(x,y,r){
-  ctx.strokeStyle = '#6a9c52'; ctx.lineWidth = 2.4;
-  ctx.beginPath(); ctx.moveTo(x, y+22); ctx.lineTo(x, y); ctx.stroke();
-  ctx.fillStyle = '#e3b23a';
-  for(let a=0;a<6;a++){
-    const th = a*1.047 + .3;
-    ctx.beginPath();
-    ctx.ellipse(x + Math.cos(th)*r, y + Math.sin(th)*r, r*.5, r*.28, th, 0, 7);
-    ctx.fill();
-  }
-  ctx.fillStyle = '#845428';
-  ctx.beginPath(); ctx.arc(x, y, r*.52, 0, 7); ctx.fill();
 }
 function house(x,y,wall,roof){
   ctx.fillStyle = wall; ctx.fillRect(x, y, 84, 52);
